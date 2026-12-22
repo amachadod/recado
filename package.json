@@ -1,0 +1,16 @@
+{
+  "name": "recado",
+  "version": "1.0.0",
+  "description": "Plan email flows (welcome, cart, post-purchase, win-back), check every email before it goes out, and simulate what one customer would really receive. Never sends. Demo uses a fictional brand.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Alberto Machado Domínguez",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "check": "node scripts/check.js",
+    "demo": "node scripts/demo.js",
+    "build:demo": "node scripts/build-demo.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": ["email-marketing", "crm", "lifecycle", "ab-testing", "consent", "claude", "portfolio"]
+}

@@ -1,0 +1,12 @@
+{
+ "_note": "A deliberately bad email. Fictional.",
+ "email": {
+  "delayHours": 0,
+  "subject": "RE: LAST CHANCE, your order {{ first_name }}",
+  "preview": "",
+  "heading": "The best matcha, guaranteed",
+  "body": "Our matcha detoxes your body and boosts your immunity.\n\nHurry, almost gone!",
+  "cta": "Buy",
+  "link": "http://kettleandco.example/kit"
+ }
+}

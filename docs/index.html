@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recado: see the emails one customer would really get</title><meta name="description" content="see the emails one customer would really get. Portfolio project with fictional data."><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;600&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5fa;--card:#ffffff;--ink:#1d2348;--muted:#5a5f7d;--line:#d9dcea;--accent:#ff9db5;--on:#1d2348;--link:#b02354;--soft:#ffe3ea;--bad:#a01c2c;--badbg:#fbdfe1;--warn:#7d4b00;--warnbg:#fbecc8;--ok:#0d6246;--okbg:#d8f1e6;--display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Figtree","Segoe UI",sans-serif;--mono:"DM Mono",Consolas,monospace}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#13162b;--card:#1c203b;--ink:#eef0fb;--muted:#a9aecb;--line:#30355a;--accent:#ff9db5;--on:#1d2348;--link:#ffabc0;--soft:#46283a;--bad:#ff9d9d;--badbg:#4a1f2b;--warn:#f5c56b;--warnbg:#41331a;--ok:#79dcb4;--okbg:#173b32}}:root[data-theme=dark]{--bg:#13162b;--card:#1c203b;--ink:#eef0fb;--muted:#a9aecb;--line:#30355a;--accent:#ff9db5;--on:#1d2348;--link:#ffabc0;--soft:#46283a;--bad:#ff9d9d;--badbg:#4a1f2b;--warn:#f5c56b;--warnbg:#41331a;--ok:#79dcb4;--okbg:#173b32}
+*{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}a{color:var(--link);text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;gap:10px;align-items:center;font:800 25px var(--display);color:var(--ink);text-decoration:none}.brand svg{width:34px;height:34px}
+nav{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:15px}
+h1{font:800 clamp(36px,6vw,62px)/1.04 var(--display);margin:0 0 16px;max-width:17ch;letter-spacing:-.02em;text-wrap:balance}
+h2{font:800 clamp(25px,3.4vw,34px)/1.12 var(--display);margin:0 0 6px;letter-spacing:-.01em}h3{font:700 19px/1.25 var(--display);margin:0 0 8px}
+.lead{font-size:clamp(18px,2.1vw,21px);max-width:60ch;margin:0 0 12px}.sub,.fine{color:var(--muted);max-width:68ch;margin:0 0 18px}.fine{font-size:15px}
+.hero{padding:44px 0 30px}section{padding:30px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.two>*{min-width:0}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;font-weight:600;border-radius:9px;border:1px solid var(--line);background:transparent;padding:8px 14px;font-size:15px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}button.go{background:var(--accent);color:var(--on);border-color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+input,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:16px}textarea{min-height:92px;resize:vertical}
+label{display:block;font-size:14px;color:var(--muted);margin:0 0 10px}label input,label textarea{color:var(--ink);margin-top:4px}
+.tag{display:inline-block;font:600 12.5px var(--mono);border-radius:6px;padding:3px 8px;background:var(--soft);white-space:nowrap}
+.bad{background:var(--badbg);color:var(--bad)}.warn{background:var(--warnbg);color:var(--warn)}.ok{background:var(--okbg);color:var(--ok)}
+.flag{border-radius:10px;padding:10px 12px;margin:8px 0;font-size:15px}.flag b{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.cards p{margin:0;color:var(--muted);font-size:15.5px}
+pre{margin:0;overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font:400 13.5px/1.55 var(--mono)}
+.mono{font-family:var(--mono);font-size:13.5px;color:var(--muted)}footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:15px}footer p{margin:0 0 8px}
+@media(max-width:780px){.two{grid-template-columns:1fr}.hero{padding-top:28px}}
+.hero{border-bottom:1px dashed var(--muted)}#mail{width:100%;height:520px;border:1px solid var(--line);border-radius:10px;background:#f1f3ee}
+.ev{display:grid;grid-template-columns:104px 1fr;gap:10px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 6px;font-weight:400}.ev strong{font-weight:600}.ev.sel{background:var(--soft)}
+.ev.skipped strong{text-decoration:line-through;color:var(--muted)}.ev small{display:block;color:var(--muted);font-size:14px}.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.rules label{margin:0}
+.big{font:800 44px/1 var(--display);margin:0 0 10px}@media(max-width:620px){.rules{grid-template-columns:1fr}.ev{grid-template-columns:86px 1fr}}
+</style></head><body>
+<header><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#ff9db5"/><path d="M9 8h22v24l-4-3-3.5 3-3.500-3-3.500 3-3.500-3L9 32z" fill="#fff"/><path d="M13 14h14M13 19h14M13 24h8" stroke="#1d2348" stroke-width="2.200"/></svg>Recado</a><nav><a href="https://github.com/amachadod/recado">Code</a><a href="https://github.com/amachadod">All projects</a><button id="theme" type="button">Theme</button></nav></div></header>
+<main id="top"><div class="wrap">
+<div class="hero"><h1>See the emails one customer would really get.</h1>
+<p class="lead">Recado plans your email flows, checks every message before it goes out, and plays a customer's week to show what is sent, what is held back and why.</p>
+<p class="fine"><b>Who it's for:</b> email and CRM marketers, e-commerce teams and account managers. It never sends anything. The brand and customers are fictional.</p></div>
+<section aria-labelledby="s1"><h2 id="s1">Play a customer</h2><p class="sub">Four flows run at once: welcome, abandoned cart, order confirmation and after purchase. Pick someone and follow their inbox. Click an email to open it.</p>
+<div class="seg" id="people"></div><div class="two"><div class="panel"><h3 id="who"></h3><p class="fine" id="story"></p><div id="log"></div></div>
+<div class="panel"><h3 id="mailtitle">Email</h3><p class="mono" id="mailmeta"></p><iframe id="mail" title="Email preview" sandbox></iframe></div></div>
+<div class="panel rules"><label>Marketing emails allowed per week<input id="cap" type="number" min="1" max="7" value="3"></label><label>Quiet hours start (24 h)<input id="q1" type="number" min="0" max="23" value="21"></label><label>Quiet hours end (24 h)<input id="q2" type="number" min="0" max="23" value="8"></label></div></section>
+<section aria-labelledby="s2"><h2 id="s2">Check an email</h2><p class="sub">This one is bad on purpose. Edit it and watch the list get shorter. Everything runs in your browser.</p>
+<div class="two"><div class="panel" id="form"></div><div class="panel"><h3 id="count"></h3><div id="flags" aria-live="polite"></div></div></div></section>
+<section aria-labelledby="s3"><h2 id="s3">Is the list big enough to test?</h2><p class="sub">Before an A/B test, find out how many people you need. Otherwise the "winner" is luck.</p>
+<div class="two"><div class="panel"><label>Contacts on the list<input id="n" type="number" value="8000" min="1"></label><label>Click rate today (%)<input id="p" type="number" value="3" step="0.1" min="0.1" max="99"></label><label>Improvement you want to detect (%)<input id="u" type="number" value="20" min="1" max="500"></label></div><div class="panel"><p class="big" id="need"></p><p id="verdict"></p><p class="fine">Standard two-proportion formula, 95% confidence and 80% power.</p></div></div></section>
+<section aria-labelledby="s4"><h2 id="s4">Rules it never breaks</h2><p class="sub"></p><div class="cards">
+<div class="panel"><h3>No consent, no marketing</h3><p>People who never agreed only get service emails, such as an order confirmation.</p></div>
+<div class="panel"><h3>Buying ends the chase</h3><p>A purchase stops the cart emails at once, so nobody is asked to buy what they already bought.</p></div>
+<div class="panel"><h3>A person approves</h3><p>Approval needs a name and is refused while a problem is open. Recado has no send button.</p></div>
+<div class="panel"><h3>AI writes words only</h3><p>Claude can draft the text. Links, timing and exit rules stay out of its reach, and its drafts get the same checks.</p></div></div></section>
+<section aria-labelledby="s5"><h2 id="s5">Run it yourself</h2><p class="sub">Node.js 20 or newer. No installs, no accounts.</p><pre>git clone https://github.com/amachadod/recado
+cd recado
+npm test
+npm run demo</pre><p class="fine" style="margin-top:14px"><b>Status:</b> the checks, simulator and sample-size maths are tested. The optional Claude mode has only been tested with a fake response. There is no connection to Klaviyo, HubSpot or any email platform: the plan is a file you take there.</p></section>
+</div></main>
+<footer><div class="wrap"><p><b>Portfolio project by Alberto Machado Domínguez.</b> The brand, people and messages are fictional.</p>
+<p>Part of a set: <a href="https://amachadod.github.io/adsdetective/">AdsDetective</a> · <a href="https://amachadod.github.io/plano/">Plano</a> · <a href="https://amachadod.github.io/rodaje/">Rodaje</a> · <a href="https://amachadod.github.io/signalpost/">Signalpost</a> · <a href="https://amachadod.github.io/recado/">Recado</a> · <a href="https://amachadod.github.io/barrio/">Barrio</a> · <a href="https://amachadod.github.io/pulso/">Pulso</a> · <a href="https://amachadod.github.io/minuta/">Minuta</a> · <a href="https://amachadod.github.io/posta/">Posta</a></p>
+<p><a href="mailto:albertomachdom@gmail.com">albertomachdom@gmail.com</a> · <a href="https://www.linkedin.com/in/alberto-machado-dom%C3%ADnguez-708290251/">LinkedIn</a> · <a href="https://github.com/amachadod">GitHub</a></p>
+<p>Product names belong to their owners. MIT licence.</p></div></footer>
+<script src="data.js"></script>
+<script type="module">
+import{checkEmail}from"./lib/checks.js";import{simulate,clock}from"./lib/journey.js";import{planTest}from"./lib/abtest.js";import{toHtml,fill}from"./lib/render.js";
+const $=(i)=>document.getElementById(i);
+const h=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n==="on")e.onclick=v;else if(v===true)e.setAttribute(n,"");else if(v!==false&&v!=null)e.setAttribute(n,v)}e.append(...k.flat().filter((x)=>x!=null&&x!==false).map((x)=>x.nodeType?x:String(x)));return e};
+$("theme").onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
+const{plan,risky}=window.RECADO;let who=plan.contacts[0],sel=0;
+const emailOf=(l)=>plan.flows.find((f)=>f.name===l.flow).emails[l.step-1];
+function play(){const num=(i,d)=>{const v=Number($(i).value);return $(i).value!==""&&Number.isFinite(v)?v:d};
+const r=simulate(who,plan.flows,{maxPerWeek:Math.max(1,num("cap",3)),quietHours:[Math.min(23,Math.max(0,num("q1",21))),Math.min(23,Math.max(0,num("q2",8)))]});sel=Math.min(sel,r.log.length-1);
+$("people").replaceChildren(...plan.contacts.map((c)=>h("button",{type:"button",class:c===who?"on":"","aria-pressed":String(c===who),on:()=>{who=c;sel=0;play()}},c.name)));
+$("who").textContent=`${r.sent} sent, ${r.skipped} held back`;$("story").textContent=who.story;
+$("log").replaceChildren(...r.log.map((l,i)=>h("button",{type:"button",class:`ev ${l.status}${i===sel?" sel":""}`,on:()=>{sel=i;play()}},h("span",{class:"mono"},clock(l.at)),h("span",{},h("strong",{},l.subject)," ",h("span",{class:"tag "+(l.status==="sent"?"ok":"warn")},l.status==="sent"?"Sent":"Held back"),h("small",{},`${l.flow}, email ${l.step}. ${l.reason}`)))));
+const l=r.log[sel],e=emailOf(l);$("mailtitle").textContent=fill(e.subject,who);$("mailmeta").textContent=(l.status==="sent"?"Sent ":"Not sent. Would have been ")+clock(l.at);$("mail").srcdoc=toHtml(e,plan.brand,who)}
+for(const i of["cap","q1","q2"])$(i).oninput=play;
+const draft={...risky};const names={subject:"Subject",preview:"Preview text",heading:"Heading",body:"Text",cta:"Button",link:"Button link"};
+function flags(){const f=checkEmail(draft),b=f.filter((x)=>x.level==="block").length;$("count").textContent=f.length?`${b} to fix, ${f.length-b} to review`:"Ready for a person to approve";
+$("flags").replaceChildren(...(f.length?f.map((x)=>h("div",{class:"flag "+(x.level==="block"?"bad":"warn")},h("b",{},`${x.level==="block"?"Fix":"Review"}: ${names[x.where]||x.where}`),`${x.why} ${x.fix}`)):[h("div",{class:"flag ok"},"No problems found by these rules. A person still reads it before it goes out.")]))}
+$("form").replaceChildren(...Object.entries(names).map(([k,n])=>{const i=h(k==="body"?"textarea":"input",{id:"f_"+k});i.value=draft[k];i.oninput=()=>{draft[k]=i.value;flags()};return h("label",{},n,i)}));
+function ab(){const r=planTest({listSize:Number($("n").value),baseline:Number($("p").value)/100,uplift:Number($("u").value)/100});$("need").textContent=r.perVersion?r.needed.toLocaleString("en-GB")+" people":"Check the numbers";$("verdict").textContent=r.message}
+for(const i of["n","p","u"])$(i).oninput=ab;play();flags();ab();
+</script></body></html>

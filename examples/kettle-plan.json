@@ -1,0 +1,226 @@
+{
+ "_note": "Fictional brand and contacts. Emails written by hand, not live AI output.",
+ "brand": {
+  "name": "Kettle & Co",
+  "product": "Matcha starter kit",
+  "color": "#1f5c3f",
+  "language": "en",
+  "tone": "Warm, calm, a little playful",
+  "facts": [
+   "Stone-ground in small batches",
+   "Ships in plastic-free packaging",
+   "30-day returns on unopened tins"
+  ],
+  "postalAddress": "12 Harbour Lane, Example Town",
+  "unsubscribeUrl": "https://kettleandco.example/unsubscribe",
+  "notes": "Launch week. Keep it cosy."
+ },
+ "settings": {
+  "quietHours": [
+   21,
+   8
+  ],
+  "maxPerWeek": 3
+ },
+ "flows": [
+  {
+   "id": "order",
+   "name": "Order confirmation",
+   "goal": "Confirm the order",
+   "kind": "service",
+   "trigger": "purchase",
+   "priority": 0,
+   "emails": [
+    {
+     "delayHours": 0,
+     "subject": "Your order is in",
+     "preview": "We are packing it now.",
+     "heading": "Thank you, {{ first_name | default: \"there\" }}",
+     "body": "Your matcha starter kit is on our packing table.\n\nWe will write again when it leaves.",
+     "cta": "See your order",
+     "link": "https://kettleandco.example/order?utm_source=email&utm_medium=crm&utm_campaign=order"
+    }
+   ]
+  },
+  {
+   "id": "cart",
+   "name": "Abandoned cart",
+   "goal": "Bring back people who left the kit in the cart",
+   "kind": "marketing",
+   "trigger": "cart_left",
+   "priority": 1,
+   "exitOn": [
+    "purchase"
+   ],
+   "emails": [
+    {
+     "delayHours": 2,
+     "subject": "You left your kit behind",
+     "preview": "It is still in your cart.",
+     "heading": "Still thinking it over?",
+     "body": "Hi {{ first_name | default: \"there\" }}, your matcha starter kit is saved in your cart.\n\nInside: a ceramic tin, a bamboo whisk and enough matcha to learn with.",
+     "cta": "Back to my cart",
+     "link": "https://kettleandco.example/cart?utm_source=email&utm_medium=crm&utm_campaign=cart_1"
+    },
+    {
+     "delayHours": 26,
+     "subject": "Is matcha hard to make?",
+     "preview": "A minute, a whisk and a bowl.",
+     "heading": "It takes about a minute",
+     "body": "Sift, add hot water, whisk in a zigzag. That is the whole method.\n\nThe kit comes with a small card that shows each step.",
+     "cta": "See how it works",
+     "link": "https://kettleandco.example/how-to?utm_source=email&utm_medium=crm&utm_campaign=cart_2"
+    }
+   ]
+  },
+  {
+   "id": "welcome",
+   "name": "Welcome",
+   "goal": "Introduce the brand to new subscribers",
+   "kind": "marketing",
+   "trigger": "subscribed",
+   "priority": 2,
+   "exitOn": [
+    "purchase"
+   ],
+   "emails": [
+    {
+     "delayHours": 0,
+     "subject": "Welcome to the slow morning",
+     "preview": "What to expect from us.",
+     "heading": "Hello, {{ first_name | default: \"there\" }}",
+     "body": "We write about once a week: recipes, new harvests and the occasional kettle opinion.\n\nIf you are new to matcha, start here.",
+     "cta": "Start here",
+     "link": "https://kettleandco.example/start?utm_source=email&utm_medium=crm&utm_campaign=welcome_1"
+    },
+    {
+     "delayHours": 48,
+     "subject": "Three ways to drink it",
+     "preview": "Hot, iced or with oat milk.",
+     "heading": "Pick your first bowl",
+     "body": "Hot and simple. Iced with a slice of orange. Or with oat milk, if you like it soft.\n\nAll three start with the same teaspoon.",
+     "cta": "See the recipes",
+     "link": "https://kettleandco.example/recipes?utm_source=email&utm_medium=crm&utm_campaign=welcome_2"
+    },
+    {
+     "delayHours": 120,
+     "subject": "How we choose our matcha",
+     "preview": "Small batches, stone-ground.",
+     "heading": "Ground slowly, in small batches",
+     "body": "Our matcha is stone-ground in small batches and ships in plastic-free packaging.\n\nThat is why the tin is small: it is meant to be finished fresh.",
+     "cta": "Meet the kit",
+     "link": "https://kettleandco.example/kit?utm_source=email&utm_medium=crm&utm_campaign=welcome_3"
+    }
+   ]
+  },
+  {
+   "id": "after",
+   "name": "After purchase",
+   "goal": "Help people use the kit and come back",
+   "kind": "marketing",
+   "trigger": "purchase",
+   "priority": 3,
+   "exitOn": [
+    "refund"
+   ],
+   "emails": [
+    {
+     "delayHours": 96,
+     "subject": "Your first bowl, step by step",
+     "preview": "Keep this one near the kettle.",
+     "heading": "Your first bowl",
+     "body": "Hi {{ first_name | default: \"there\" }}, your kit should be with you by now.\n\nOne teaspoon, a little hot water, and a zigzag with the whisk. That is it.",
+     "cta": "Watch the steps",
+     "link": "https://kettleandco.example/how-to?utm_source=email&utm_medium=crm&utm_campaign=after_1"
+    },
+    {
+     "delayHours": 504,
+     "subject": "Running low?",
+     "preview": "A tin lasts about a month.",
+     "heading": "Time for a refill?",
+     "body": "A tin usually lasts about a month with one bowl a day.\n\nYou can order a refill without the whisk.",
+     "cta": "Order a refill",
+     "link": "https://kettleandco.example/refill?utm_source=email&utm_medium=crm&utm_campaign=after_2"
+    }
+   ]
+  }
+ ],
+ "contacts": [
+  {
+   "id": "marta",
+   "name": "Marta",
+   "first_name": "Marta",
+   "story": "Subscribes in the evening, leaves a cart the next day, then buys.",
+   "consent": true,
+   "events": [
+    {
+     "type": "subscribed",
+     "at": 19.5
+    },
+    {
+     "type": "cart_left",
+     "at": 43
+    },
+    {
+     "type": "purchase",
+     "at": 60
+    }
+   ]
+  },
+  {
+   "id": "tom",
+   "name": "Tom",
+   "first_name": "Tom",
+   "story": "Leaves a cart but never agreed to marketing. Buys a day later.",
+   "consent": false,
+   "events": [
+    {
+     "type": "cart_left",
+     "at": 11
+    },
+    {
+     "type": "purchase",
+     "at": 36
+    }
+   ]
+  },
+  {
+   "id": "ines",
+   "name": "Inês",
+   "first_name": "",
+   "story": "Subscribes, leaves two carts in the same week and does not buy.",
+   "consent": true,
+   "events": [
+    {
+     "type": "subscribed",
+     "at": 9
+    },
+    {
+     "type": "cart_left",
+     "at": 30
+    },
+    {
+     "type": "cart_left",
+     "at": 80
+    }
+   ]
+  },
+  {
+   "id": "paul",
+   "name": "Paul",
+   "first_name": "Paul",
+   "story": "Subscribes and unsubscribes after the first email.",
+   "consent": true,
+   "events": [
+    {
+     "type": "subscribed",
+     "at": 10
+    },
+    {
+     "type": "unsubscribed",
+     "at": 31
+    }
+   ]
+  }
+ ]
+}
