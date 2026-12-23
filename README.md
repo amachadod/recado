@@ -2,7 +2,7 @@
 
 **See the emails one customer would really get.** Recado plans your email flows, checks every message before it goes out, and plays a customer's week to show what is sent, what is held back and why.
 
-👉 **Live demo:** https://amachadod.github.io/recado/
+👉 **Live demo:** [open Recado in Oficio](https://amachadod.github.io/oficio/#recado)
 
 **Who it's for:** email and CRM marketers, e-commerce teams and account managers.
 

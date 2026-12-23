@@ -1,5 +1,10 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8">
+<script>
+// This demo lives inside Oficio now: opened on its own, it sends you there. Inside Oficio, links to other pages open in a new tab.
+if (top === self) { if (location.hostname === "amachadod.github.io") location.replace("https://amachadod.github.io/oficio/#recado"); }
+else addEventListener("click", (e) => { const a = e.target.closest?.("a[href]"); if (a && /^http/.test(a.href) && a.origin + a.pathname !== location.origin + location.pathname) { a.target = "_blank"; a.rel = "noopener"; } }, true);
+</script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recado: see the emails one customer would really get</title><meta name="description" content="see the emails one customer would really get. Portfolio project with fictional data."><link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;600&family=DM+Mono&display=swap" rel="stylesheet">
 <style>
