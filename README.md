@@ -62,4 +62,4 @@ Optional: `--ai cart` asks Claude to draft one flow (needs a key in `.env`).
 
 [AdsDetective](https://github.com/amachadod/adsdetective) (research) · [Plano](https://github.com/amachadod/plano) (budget) · [Rodaje](https://github.com/amachadod/rodaje) (create) · [Signalpost](https://github.com/amachadod/signalpost) (publish) · **Recado (email)** · [Barrio](https://github.com/amachadod/barrio) (community) · [Pulso](https://github.com/amachadod/pulso) (measure)
 
-MIT licence. Alberto Machado Domínguez · [albertomachdom@gmail.com](mailto:albertomachdom@gmail.com) · [LinkedIn](https://www.linkedin.com/in/alberto-machado-dom%C3%ADnguez-708290251/). Product names belong to their owners.
+MIT licence. Alberto Machado Domínguez · [albertomachdom@gmail.com](https://mail.google.com/mail/?view=cm&fs=1&to=albertomachdom@gmail.com). Product names belong to their owners.
