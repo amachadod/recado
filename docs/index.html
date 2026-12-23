@@ -1,14 +1,12 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" data-app="recado"><head><meta charset="utf-8">
 <script>
 // This demo lives inside Oficio now: opened on its own, it sends you there. Inside Oficio, links to other pages open in a new tab.
 if (top === self) { if (location.hostname === "amachadod.github.io") location.replace("https://amachadod.github.io/oficio/#recado"); }
 else addEventListener("click", (e) => { const a = e.target.closest?.("a[href]"); if (a && /^http/.test(a.href) && a.origin + a.pathname !== location.origin + location.pathname) { a.target = "_blank"; a.rel = "noopener"; } }, true);
 </script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recado: see the emails one customer would really get</title><meta name="description" content="see the emails one customer would really get. Portfolio project with fictional data."><link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;600&family=DM+Mono&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f5fa;--card:#ffffff;--ink:#1d2348;--muted:#5a5f7d;--line:#d9dcea;--accent:#ff9db5;--on:#1d2348;--link:#b02354;--soft:#ffe3ea;--bad:#a01c2c;--badbg:#fbdfe1;--warn:#7d4b00;--warnbg:#fbecc8;--ok:#0d6246;--okbg:#d8f1e6;--display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Figtree","Segoe UI",sans-serif;--mono:"DM Mono",Consolas,monospace}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#13162b;--card:#1c203b;--ink:#eef0fb;--muted:#a9aecb;--line:#30355a;--accent:#ff9db5;--on:#1d2348;--link:#ffabc0;--soft:#46283a;--bad:#ff9d9d;--badbg:#4a1f2b;--warn:#f5c56b;--warnbg:#41331a;--ok:#79dcb4;--okbg:#173b32}}:root[data-theme=dark]{--bg:#13162b;--card:#1c203b;--ink:#eef0fb;--muted:#a9aecb;--line:#30355a;--accent:#ff9db5;--on:#1d2348;--link:#ffabc0;--soft:#46283a;--bad:#ff9d9d;--badbg:#4a1f2b;--warn:#f5c56b;--warnbg:#41331a;--ok:#79dcb4;--okbg:#173b32}
 *{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}a{color:var(--link);text-underline-offset:3px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
@@ -38,8 +36,8 @@ pre{margin:0;overflow-x:auto;background:var(--card);border:1px solid var(--line)
 .ev{display:grid;grid-template-columns:104px 1fr;gap:10px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 6px;font-weight:400}.ev strong{font-weight:600}.ev.sel{background:var(--soft)}
 .ev.skipped strong{text-decoration:line-through;color:var(--muted)}.ev small{display:block;color:var(--muted);font-size:14px}.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.rules label{margin:0}
 .big{font:800 44px/1 var(--display);margin:0 0 10px}@media(max-width:620px){.rules{grid-template-columns:1fr}.ev{grid-template-columns:86px 1fr}}
-</style></head><body>
-<header><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#ff9db5"/><path d="M9 8h22v24l-4-3-3.5 3-3.500-3-3.500 3-3.500-3L9 32z" fill="#fff"/><path d="M13 14h14M13 19h14M13 24h8" stroke="#1d2348" stroke-width="2.200"/></svg>Recado</a><nav><a href="https://github.com/amachadod/recado">Code</a><a href="https://github.com/amachadod">All projects</a><button id="theme" type="button">Theme</button></nav></div></header>
+</style>
+<link rel="stylesheet" href="https://amachadod.github.io/oficio/assets/demo.css"></head><body>
 <main id="top"><div class="wrap">
 <div class="hero"><h1>See the emails one customer would really get.</h1>
 <p class="lead">Recado plans your email flows, checks every message before it goes out, and plays a customer's week to show what is sent, what is held back and why.</p>
@@ -71,7 +69,6 @@ npm run demo</pre><p class="fine" style="margin-top:14px"><b>Status:</b> the che
 import{checkEmail}from"./lib/checks.js";import{simulate,clock}from"./lib/journey.js";import{planTest}from"./lib/abtest.js";import{toHtml,fill}from"./lib/render.js";
 const $=(i)=>document.getElementById(i);
 const h=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n==="on")e.onclick=v;else if(v===true)e.setAttribute(n,"");else if(v!==false&&v!=null)e.setAttribute(n,v)}e.append(...k.flat().filter((x)=>x!=null&&x!==false).map((x)=>x.nodeType?x:String(x)));return e};
-$("theme").onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
 const{plan,risky}=window.RECADO;let who=plan.contacts[0],sel=0;
 const emailOf=(l)=>plan.flows.find((f)=>f.name===l.flow).emails[l.step-1];
 function play(){const num=(i,d)=>{const v=Number($(i).value);return $(i).value!==""&&Number.isFinite(v)?v:d};
